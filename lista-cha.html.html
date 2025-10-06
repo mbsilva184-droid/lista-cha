@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Lista do Chá de Casa Nova</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fffaf6;
+    color: #333;
+    text-align: center;
+    padding: 40px;
+  }
+  h2 {
+    color: #d46b6b;
+  }
+  select, input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    min-width: 250px;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  .mensagem {
+    margin-top: 20px;
+    color: #6b8e23;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h2>🎁 Lista do Chá de Casa Nova 🎁</h2>
+  <p>Escolha um presente e informe seu nome (o item desaparecerá após selecionar):</p>
+
+  <input type="text" id="nome" placeholder="Digite seu nome">
+  <br>
+
+  <select id="listaPresentes" onchange="removerOpcao(this)">
+    <option disabled selected>Selecione um item...</option>
+
+    <!-- COZINHA -->
+    <option>Conjunto de pratos</option>
+    <option>Jogo de copos</option>
+    <option>Jogo de talheres</option>
+    <option>Conjunto de xícaras</option>
+    <option>Pano de prato</option>
+    <option>Toalha de mesa</option>
+    <option>Tapete de cozinha</option>
+    <option>Conjunto de potes plásticos</option>
+    <option>Espremedor de alho</option>
+    <option>Colher de pau</option>
+    <option>Concha / pegador</option>
+    <option>Frigideira</option>
+    <option>Panela de pressão</option>
+    <option>Conjunto de panelas</option>
+    <option>Forma de bolo</option>
+    <option>Travessa de vidro</option>
+    <option>Jarra de suco</option>
+    <option>Assadeira</option>
+    <option>Faca de cozinha</option>
+    <option>Abridor de garrafa / saca-rolhas</option>
+    <option>Ralador</option>
+    <option>Escumadeira</option>
+
+    <!-- LAVANDERIA -->
+    <option>Balde</option>
+    <option>Rodo</option>
+    <option>Vassoura</option>
+    <option>Pá de lixo</option>
+    <option>Esfregão / Mop</option>
+    <option>Panos de chão</option>
+    <option>Escova de limpeza</option>
+
+    <!-- BANHEIRO -->
+    <option>Toalhas de banho</option>
+    <option>Toalhas de rosto</option>
+    <option>Tapete de banheiro</option>
+    <option>Saboneteira</option>
+    <option>Cesto de lixo pequeno</option>
+    <option>Escova de vaso sanitário</option>
+
+    <!-- QUARTO -->
+    <option>Jogo de lençol</option>
+    <option>Fronhas</option>
+    <option>Cobertor / manta</option>
+    <option>Travesseiro</option>
+    <option>Cabides</option>
+    <option>Tapete de quarto</option>
+
+    <!-- SALA -->
+    <option>Almofadas</option>
+    <option>Manta decorativa</option>
+    <option>Porta-retrato</option>
+    <option>Vaso decorativo</option>
+    <option>Relógio de parede</option>
+    <option>Abajur</option>
+
+    <!-- ELETRODOMÉSTICOS -->
+    <option>Liquidificador</option>
+    <option>Batedeira</option>
+    <option>Torradeira</option>
+  </select>
+
+  <div class="mensagem" id="mensagem"></div>
+
+  <script>
+    function removerOpcao(select) {
+      let nome = document.getElementById("nome").value.trim();
+      let index = select.selectedIndex;
+
+      if (!nome) {
+        alert("Por favor, digite seu nome antes de escolher um presente.");
+        select.selectedIndex = 0;
+        return;
+      }
+
+      if (index > 0) {
+        let item = select.options[index].text;
+        document.getElementById("mensagem").innerText =
+          "✅ Obrigado, " + nome + "! Você escolheu: " + item;
+        select.remove(index);
+        select.selectedIndex = 0; // volta para o início
+        document.getElementById("nome").value = ""; // limpa o nome
+      }
+    }
+  </script>
+</body>
+</html>
